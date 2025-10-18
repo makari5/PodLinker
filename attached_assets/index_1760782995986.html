@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1230" />
+  <title>Elyon — المساعد الروحي الذكي</title>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="lights" aria-hidden="true"></div>
+
+  <header>
+    <h1 class="brand">Elyon</h1>
+    <p class="subtitle">تابع لكشافة أولاد العدرا بالجندية</p>
+  </header>
+
+  <main>
+    <section class="chat-shell" aria-label="منطقة المحادثة">
+      <div class="chat-header">
+        <div class="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span>متصل</span>
+        </div>
+      </div>
+
+      <div id="messages" class="messages">
+        <div id="start-overlay" class="start-screen" role="dialog" aria-labelledby="start-title" aria-modal="true">
+          <h2 id="start-title" class="start-title">مرحبًا بك في Elyon</h2>
+          <p class="start-sub">مساعد ذكي بروح السلام والإيمان</p>
+          <button id="start-btn" class="start-btn" type="button">ابدأ الحوار</button>
+        </div>
+
+        <div id="typing" class="typing hidden" aria-live="polite">
+          <div class="avatar ai" aria-hidden="true">E</div>
+          <div>...جاري كتابة الرد <span class="dots"><i></i><i></i><i></i></span></div>
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <button id="upload-btn" class="icon-btn" type="button" aria-label="رفع صورة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#0c122b" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 20h14a1 1 0 0 0 1-1v-4h-2v3H6v-3H4v4a1 1 0 0 0 1 1Zm7-14 4 4h-3v4h-2v-4H8l4-4Z"/></svg>
+        </button>
+        <input id="image-input" type="file" accept="image/*" hidden />
+        <div id="media-preview" class="media-preview hidden" aria-hidden="true">
+          <img id="preview-img" alt="معاينة" />
+          <div class="media-meta">
+            <span id="preview-name"></span>
+            <span id="preview-size"></span>
+          </div>
+          <button id="clear-media" class="icon-btn small" type="button" aria-label="إزالة">×</button>
+        </div>
+        <textarea id="user-input" rows="1" placeholder="اكتب رسالتك هنا..." aria-label="أدخل رسالتك"></textarea>
+        <button id="send-btn" class="send-btn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#0c122b" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z"/>
+          </svg>
+          إرسال
+        </button>
+      </div>
+    </section>
+  </main>
+
+  
+
+  <script src="./app.js"></script>
+</body>
+</html>
