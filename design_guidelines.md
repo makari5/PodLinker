@@ -1,151 +1,272 @@
-# Design Guidelines: Podcast Appointment Booking Platform
+# Design Guidelines: Elyon V2 - Premium AI Chat Interface
 
 ## Design Approach
-**Selected Approach:** Material Design System with booking platform inspiration (Calendly, Cal.com)
+**Selected Approach:** ChatGPT-inspired premium mobile-first chat interface with luxurious aesthetics
 
-**Justification:** This utility-focused application prioritizes efficient appointment scheduling while maintaining the creative energy of podcast culture. Material Design provides robust form and data handling with visual feedback systems ideal for real-time chat.
+**Justification:** This AI chat application prioritizes seamless conversation with a premium, polished aesthetic. Inspired by ChatGPT's clean interface but elevated with luxurious gradients, smooth animations, and mobile-first design that works flawlessly on all devices.
 
 **Key Principles:**
-- Clarity over decoration: Every element serves the booking journey
-- Immediate feedback: Visual confirmation of all user actions
-- Conversational tone: Make scheduling feel personal, not transactional
+- Mobile-first: Designed primarily for mobile, enhanced for desktop
+- Premium aesthetics: Luxurious gradients, subtle glows, refined spacing
+- Conversation-focused: Clean, distraction-free chat experience
+- Smooth interactions: Fluid animations and micro-interactions
+- RTL Support: Full Arabic language support with proper text direction
 
 ## Color Palette
 
-**Light Mode:**
-- Primary: 280 65% 55% (Podcast purple - energetic yet professional)
-- Primary Variant: 280 60% 45% (Deeper purple for emphasis)
-- Background: 240 10% 98% (Soft warm white)
-- Surface: 0 0% 100% (Pure white cards)
-- Text Primary: 240 15% 15% (Rich charcoal)
-- Text Secondary: 240 10% 45% (Muted slate)
-- Success: 145 65% 45% (Confirmed bookings)
-- Border: 240 10% 88% (Subtle divisions)
+**Dark Mode (Primary):**
+- Background: 222 47% 11% (Deep rich dark - #0f1117)
+- Surface: 222 47% 14% (Elevated surface - #171c28)
+- Surface Hover: 222 47% 17% (Interactive surface)
+- Border: 222 20% 25% (Subtle borders)
+- Text Primary: 0 0% 98% (Almost white - #fafafa)
+- Text Secondary: 220 9% 65% (Muted text - #9ca3af)
+- Primary: 280 70% 65% (Premium purple - #a78bfa)
+- Primary Glow: 280 70% 65% / 0.15 (Purple glow)
+- Accent: 45 93% 65% (Gold accent - #f5d76e)
+- Success: 142 76% 47% (Green - #16a34a)
+- User Bubble: 280 70% 65% / 0.12 (User message background)
+- AI Bubble: 222 47% 17% (AI message background)
 
-**Dark Mode:**
-- Primary: 280 70% 65% (Brighter purple for contrast)
-- Primary Variant: 280 65% 55%
-- Background: 240 15% 10% (Deep navy-black)
-- Surface: 240 12% 15% (Elevated cards)
-- Text Primary: 240 5% 95% (Soft white)
-- Text Secondary: 240 8% 65% (Muted gray)
-- Border: 240 10% 25%
+**Light Mode (Optional):**
+- Background: 0 0% 100% (Pure white)
+- Surface: 240 10% 98% (Soft surface)
+- Text Primary: 222 47% 11% (Deep dark)
+- Text Secondary: 220 9% 46% (Muted)
+- Primary: 280 65% 55% (Purple)
 
 ## Typography
 **Font Families:**
-- Primary: 'Inter' (Google Fonts) - Clean, modern sans-serif for UI
-- Accent: 'Outfit' (Google Fonts) - Rounded headers for friendly podcast vibe
+- Arabic: 'Tajawal' (Google Fonts) - Clean, modern Arabic font
+- Latin: 'Inter' (Google Fonts) - Professional sans-serif for UI
+- Both fonts support weights: 300, 400, 500, 600, 700, 800
 
 **Hierarchy:**
-- H1: 2.5rem/3rem, font-bold, Outfit (Hero sections)
-- H2: 2rem/2.5rem, font-semibold, Outfit (Section headers)
-- H3: 1.5rem/2rem, font-semibold, Inter (Card titles)
-- Body: 1rem/1.5rem, font-normal, Inter
-- Small: 0.875rem/1.25rem, font-normal, Inter (Metadata, timestamps)
-- Button: 1rem, font-medium, Inter
+- H1 (Brand): 2rem/2.5rem, font-bold, tracking-wide (Welcome screen)
+- H2 (Section): 1.5rem/2rem, font-semibold (Chat header)
+- Body (Messages): 0.9375rem/1.6, font-normal (15px, optimal for reading)
+- Small (Meta): 0.8125rem/1.4, font-normal (13px, timestamps)
+- Tiny (Labels): 0.75rem/1.3, font-medium (12px, system messages)
 
 ## Layout System
-**Spacing Units:** Tailwind units of 2, 4, 6, 8, 12, 16, 20 (e.g., p-4, m-8, gap-6)
+
+**Mobile-First Breakpoints:**
+- Mobile: < 640px (Primary target, full-screen design)
+- Tablet: 640px - 1024px (Wider messages, side padding)
+- Desktop: > 1024px (Max-width container, centered chat)
+
+**Spacing Units:** 
+- Tight: 0.5rem, 0.75rem (8px, 12px) - Between elements
+- Normal: 1rem, 1.5rem (16px, 24px) - Section padding
+- Relaxed: 2rem, 3rem (32px, 48px) - Page sections
 
 **Container Strategy:**
-- Full-width sections with max-w-7xl inner containers
-- Form/booking content: max-w-4xl for focused experience
-- Chat interface: Fixed width sidebar (w-96) or mobile overlay
-
-**Grid Patterns:**
-- Calendar: 7-column grid for days
-- Time slots: Single column stacked for clarity
-- Dashboard: 2-column on desktop (upcoming/past), single on mobile
+- Mobile: Full-screen, no side margins
+- Desktop: max-w-4xl centered container for chat messages
+- Messages: max-w-3xl for optimal reading width
 
 ## Component Library
 
-**Navigation:**
-- Sticky header with logo, main nav, user avatar/login
-- Primary CTA: "Book Appointment" button (always visible)
-- Mobile: Hamburger menu with slide-out drawer
+### Welcome Overlay (First-time only)
+- Full-screen modal with blur backdrop
+- Premium gradient background with animated particles
+- Centered content card with:
+  - Large "Elyon" logo with glow effect
+  - Version badge "V2" with accent color
+  - Detailed feature list in elegant typography
+  - Primary CTA button with gradient and glow
+- Smooth fade-in animation (600ms)
+- Dismissible only via button click
+- Stores preference in localStorage
 
-**Hero Section:**
-- Image: Wide podcast studio/microphone setup with warm lighting (16:9 aspect, subtle overlay)
-- Centered headline + subheadline over image
-- Primary CTA: "Schedule Your Appointment"
-- Secondary element: "4,500+ appointments booked" trust indicator
-- Height: 70vh to leave content hint visible
+**Features List (Arabic):**
+```
+مرحباً بك في الإصدار الجديد Elyon V2
+تم تطوير نظام الذكاء الاصطناعي ليوفر لك تجربة أقوى وأكثر وضوحاً واحترافية في الحوار والفهم والمنطق.
 
-**Booking Calendar:**
-- Month/week view toggle tabs
-- Available slots: Solid primary color background with white text
-- Unavailable: Light gray with strikethrough
-- Selected: Primary color with checkmark icon (Heroicons)
-- Hover states: Subtle scale (scale-105) and shadow
+- دقة أعلى في التحليل والإجابة
+- فهم أعمق للسياق
+- تنظيم متقدم للمحتوى
+- تقليل التكرار وزيادة التركيز
+- أسلوب تفاعلي أقرب للبشر
+- أداء أسرع واستجابة أذكى
+```
 
-**Time Slot Selection:**
-- Chip-style buttons in 2-3 column grid
-- Display: "2:00 PM - 3:00 PM EST"
-- Icon: Clock (Heroicons) preceding time
-- Active state: Filled primary background
+### Chat Header (Sticky)
+- Height: 3.5rem (56px)
+- Logo: "Elyon V2" with badge
+- Status indicator: Green dot + "متصل" (Online)
+- Menu button (hamburger icon)
+- Subtle bottom border with shadow
+- Backdrop blur for transparency effect
 
-**Appointment Cards:**
-- Surface background with border
-- Header: Podcast topic + date/time
-- Body: Participant info, status badge
-- Footer: Action buttons (Cancel, Reschedule, Join)
-- Status badges: Success (confirmed), warning (pending), gray (past)
-
-**Live Chat Interface:**
-- Fixed bottom-right bubble (60px diameter, primary color, message icon)
-- Expands to 400px x 600px panel with smooth transition
-- Message bubbles: User (primary, right-aligned) / Support (surface, left-aligned)
+### Message Bubbles
+**AI Messages (Left-aligned):**
+- Background: Surface color with subtle border
+- Avatar: "E" logo circle (32px) with purple gradient
+- Max-width: 85% on mobile, 65% on desktop
+- Padding: 0.875rem 1rem
+- Border-radius: 1rem (16px)
+- Corner radius: Square top-left, rounded other corners
+- Copy button: Top-right, appears on hover/tap
 - Typing indicator: Three animated dots
-- Input: Sticky bottom with send button
-- Auto-scroll to latest message
 
-**Form Elements:**
-- Input fields: Border-2, rounded-lg, focus ring (ring-2 ring-primary)
-- Labels: Above input, font-medium, text-sm
-- Helper text: Below input, text-xs, text-secondary
-- Error states: Red border, error icon, error message
-- Dark mode: Maintain input background contrast
+**User Messages (Right-aligned):**
+- Background: Primary color with low opacity
+- No avatar shown
+- Max-width: 85% on mobile, 65% on desktop
+- Padding: 0.875rem 1rem
+- Border-radius: 1rem (16px)
+- Corner radius: Square top-right, rounded other corners
+- Glow effect on primary color
 
-**Buttons:**
-- Primary: bg-primary, text-white, rounded-lg, px-6 py-3, hover:shadow-lg
-- Secondary: border-2 border-primary, text-primary, bg-transparent
-- Outline on images: Blur background (backdrop-blur-sm bg-white/20)
-- Icons: Heroicons, 20px size, inline with text
+**Image Messages:**
+- Max dimensions: 280px x 280px
+- Rounded corners: 0.75rem (12px)
+- Loading placeholder with skeleton
+- Caption below image in small text
 
-**Trust Indicators:**
-- Testimonial cards: 2-column grid, avatar + quote + name/role
-- Stats row: 3-4 columns (appointments booked, avg rating, response time)
-- Security badges: SSL, privacy policy links in footer
+### Input Area (Sticky Bottom)
+- Background: Surface with border-top
+- Padding: 1rem
+- Flex layout: Upload button | Textarea | Send button
+- Buttons: Icon-only, 2.75rem height
+- Textarea:
+  - Auto-resize (1-5 lines max)
+  - Placeholder: "اكتب رسالتك هنا..."
+  - Border-radius: 0.75rem
+  - Background: Background color with border
+  - Focus: Primary color ring (subtle)
+- Safe area insets for iOS notch
 
-## Images
+### Sidebar Menu (Optional)
+- Slide-in from right (RTL) / left (LTR)
+- Width: 280px on mobile, 320px on desktop
+- Content: New chat, history, settings, theme toggle
+- Backdrop: Dark overlay with blur
+- Animation: Transform translate + opacity
 
-**Hero Image:**
-- Large hero image: YES
-- Type: Professional podcast recording studio or host with microphone
-- Treatment: Subtle dark gradient overlay (from bottom: rgba(0,0,0,0.4))
-- Position: Background, center-cover
-- Alt: "Professional podcast recording environment"
+### Typing Indicator
+- Three dots with sequential bounce animation
+- Color: Text secondary
+- Height: 32px container
+- Animation duration: 1.4s infinite
 
-**Supporting Images:**
-- Feature section: 3 images showing booking flow steps (calendar, confirmation, chat)
-- About section: Team photo or single podcaster at work
-- All images: Rounded corners (rounded-xl), subtle shadow
+### Empty State
+- Centered icon (message bubble)
+- Heading: "ابدأ محادثة جديدة"
+- Subheading: "أنا هنا لمساعدتك"
+- Suggested prompts (optional chips)
 
-## Accessibility & Interaction
+## Interactions & Animations
 
-**Dark Mode:**
-- Toggle in header (sun/moon icon)
-- Consistent implementation across all form inputs, chat, calendar
-- Maintain WCAG AA contrast ratios
+**Welcome Overlay:**
+- Fade in: 600ms ease-out
+- Slide up content: 400ms with delay
+- Button pulse: Subtle 2s infinite animation
+- Dismiss: Fade out 300ms
 
-**Animations:**
-- Use sparingly: Chat bubble expansion, calendar date selection
-- Micro-interactions: Button hover lift (translateY(-2px))
-- Page transitions: None (instant navigation for booking urgency)
+**Message Entry:**
+- Slide up: 300ms ease-out
+- Stagger: 50ms delay between messages
+- Opacity: 0 → 1
 
-**Responsive Breakpoints:**
-- Mobile: Stack all columns, full-width calendar
-- Tablet: 2-column layouts, side-by-side booking flow
-- Desktop: Multi-column dashboard, persistent chat sidebar option
+**Typing Indicator:**
+- Dots: Bounce animation, 1.4s loop
+- Each dot: 0.2s delay offset
 
-This design creates a professional, efficient booking experience that respects users' time while maintaining the creative energy of podcast culture.
+**Button Interactions:**
+- Hover: Transform scale(1.02), brightness increase
+- Active: Scale(0.98)
+- Focus: Ring with primary color
+
+**Scroll Behavior:**
+- Auto-scroll to bottom on new message
+- Smooth scroll: behavior: 'smooth'
+- Show "scroll to bottom" FAB when scrolled up
+
+## Mobile Optimization
+
+**Touch Targets:**
+- Minimum size: 44px x 44px (Apple HIG standard)
+- Spacing between tappable elements: 8px minimum
+
+**Viewport:**
+- Full height: 100vh or 100dvh (dynamic viewport height)
+- No horizontal scroll
+- Safe area insets: padding-bottom for iOS
+
+**Performance:**
+- Virtual scrolling for long chat histories (optional)
+- Lazy load images
+- Debounced textarea auto-resize
+
+**Gestures:**
+- Swipe from edge: Open/close sidebar
+- Pull to refresh: Disabled (not applicable)
+- Long-press message: Copy/share options
+
+## Accessibility
+
+**RTL Support:**
+- HTML dir="rtl" for Arabic
+- Flip layouts and icons automatically
+- Text alignment: right for RTL, left for LTR
+
+**Screen Readers:**
+- ARIA labels on all interactive elements
+- Live region for new messages
+- Role="log" on message container
+
+**Keyboard Navigation:**
+- Tab through interactive elements
+- Enter to send message
+- Escape to close modals
+
+**Color Contrast:**
+- All text: WCAG AA minimum (4.5:1)
+- Interactive elements: 3:1 minimum
+- Test with Chrome DevTools Contrast
+
+## Theming
+
+**Dark Mode (Default):**
+- Deep rich backgrounds
+- High contrast text
+- Subtle glows on primary elements
+- Reduced white intensity (95-98% instead of 100%)
+
+**Light Mode (Optional):**
+- Pure white backgrounds
+- Crisp borders
+- No glows, subtle shadows instead
+- Full black text (11% lightness)
+
+**Theme Toggle:**
+- Icon button in header/sidebar
+- Smooth transition: 200ms
+- Persist in localStorage
+- System preference detection (prefers-color-scheme)
+
+## Polish & Details
+
+**Gradients:**
+- Subtle background gradients (5-10% opacity differences)
+- Button gradients: Linear 135deg
+- Glow effects: Radial gradients with blur
+
+**Shadows:**
+- Elevated elements: 0 4px 12px rgba(0,0,0,0.15)
+- Modals: 0 20px 50px rgba(0,0,0,0.30)
+- Avoid excessive shadows
+
+**Borders:**
+- Subtle: 1px solid with low opacity (0.1-0.15)
+- Never full opacity borders in dark mode
+
+**Loading States:**
+- Skeleton screens for messages
+- Spinner for send button when processing
+- Progress indicator for image upload
+
+This design creates a premium, mobile-first AI chat experience that feels luxurious, responsive, and delightful to use.

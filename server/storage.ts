@@ -1,37 +1,66 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type Message, type InsertMessage, type UserPreferences, type InsertUserPreferences } from "@shared/schema";
 import { randomUUID } from "crypto";
 
-// modify the interface with any CRUD methods
-// you might need
-
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // Messages
+  getMessages(): Promise<Message[]>;
+  createMessage(message: InsertMessage): Promise<Message>;
+  deleteAllMessages(): Promise<void>;
+  
+  // User Preferences
+  getUserPreferences(): Promise<UserPreferences | undefined>;
+  updateUserPreferences(prefs: Partial<InsertUserPreferences>): Promise<UserPreferences>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private messages: Map<string, Message>;
+  private userPreferences: UserPreferences | null;
 
   constructor() {
-    this.users = new Map();
+    this.messages = new Map();
+    this.userPreferences = null;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
+  async getMessages(): Promise<Message[]> {
+    return Array.from(this.messages.values()).sort(
+      (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
     );
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async createMessage(insertMessage: InsertMessage): Promise<Message> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const message: Message = {
+      ...insertMessage,
+      id,
+      imageUrl: insertMessage.imageUrl || null,
+      timestamp: new Date(),
+    };
+    this.messages.set(id, message);
+    return message;
+  }
+
+  async deleteAllMessages(): Promise<void> {
+    this.messages.clear();
+  }
+
+  async getUserPreferences(): Promise<UserPreferences | undefined> {
+    return this.userPreferences || undefined;
+  }
+
+  async updateUserPreferences(prefs: Partial<InsertUserPreferences>): Promise<UserPreferences> {
+    if (!this.userPreferences) {
+      this.userPreferences = {
+        id: randomUUID(),
+        hasSeenWelcome: prefs.hasSeenWelcome ?? false,
+        theme: prefs.theme ?? "dark",
+      };
+    } else {
+      this.userPreferences = {
+        ...this.userPreferences,
+        ...prefs,
+      };
+    }
+    return this.userPreferences;
   }
 }
 
